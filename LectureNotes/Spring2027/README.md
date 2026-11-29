@@ -6,7 +6,7 @@ New shared lecture notes for the 14-week cross-listed course. The existing PHYS 
 
 1. From a physical question to a mathematical model
 2. Functions, angles, and rates of change
-3. Using Python to explore a mathematical model
+3. Using Python to explore a mathematical model — [Jupyter notebook companion](../../JupyterNotebooks/Unit01_Foundations/Lecture03_Python_Mathematical_Models.ipynb)
 
 Each lecture uses the shared `preamble.tex`. The `_body.tex` files are the source of the lesson content. The individual wrappers compile from `Unit01_Foundations/` (for example, `latexmk -pdf lecture01.tex`). From this directory, `latexmk -pdf course_notes.tex` builds the combined notes. The master currently contains Unit 1 only; additional units can be appended as they are developed.
 
