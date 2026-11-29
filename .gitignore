@@ -1,1 +1,25 @@
-*__pycache__* 
+*__pycache__*
+*.swp
+*.MOV
+*.mp4
+
+# Keep previously tracked course media in the archive.
+!/Archive/JupyterNotebooks/PartVI_PDE/wave_equation.mp4
+!/Archive/JupyterNotebooks/PartV_FourierSeries/GGG_GuitarSamples/HighE.mov
+!/Archive/JupyterNotebooks/PartV_FourierSeries/GGG_GuitarSamples/HighE.mp4
+!/Archive/JupyterNotebooks/PartV_FourierSeries/GGG_GuitarSamples/LowE.mov
+!/Archive/JupyterNotebooks/PartV_FourierSeries/GGG_GuitarSamples/LowE.mp4
+!/Archive/JupyterNotebooks/PartV_FourierSeries/GGG_GuitarSamples/MidE.mov
+!/Archive/JupyterNotebooks/PartV_FourierSeries/GGG_GuitarSamples/MidE.mp4
+!/Archive/JupyterNotebooks/PartV_FourierSeries/GGG_GuitarSamples/sample1.mp4
+!/Archive/JupyterNotebooks/PartV_FourierSeries/GGG_GuitarSamples/sample2.mp4
+
+# Local Word lock files and LaTeX build products for the new course.
+~$*.docx
+/LectureNotes/**/*.aux
+/LectureNotes/**/*.log
+/LectureNotes/**/*.out
+/LectureNotes/**/*.toc
+/LectureNotes/**/*.synctex.gz
+/LectureNotes/**/*.fdb_latexmk
+/LectureNotes/**/*.fls

@@ -1,0 +1,72 @@
+\unitlabel{Unit 1 \enspace Mathematical and computational foundations}
+\lecture{3}{Using Python to explore a mathematical model}
+We can use computation to evaluate a formula at many input values, visualize its behavior, and check analytical calculations. Today we use the tank model from Lecture 1, then return to the exponential model from Lecture 2.
+\begin{focusbox}{Learning objectives}
+\begin{itemize}
+\item Evaluate mathematical expressions and define variables in a Python notebook.
+\item Use NumPy arrays and Matplotlib to evaluate and plot a function.
+\item Compare numerical results with simple analytical predictions and identify errors.
+\end{itemize}
+\end{focusbox}
+\subsection{1. Your first notebook cells}
+Jupyter notebooks contain text cells and executable code cells. In a code cell, type the following and press Shift+Enter. Python evaluates the right-hand side of each assignment and stores the result under the name on the left.
+\begin{lstlisting}
+V0 = 12.0       # liters
+rate = 2.5      # liters per minute
+t = 4.0         # minutes
+V = V0 + rate*t
+print(V)
+\end{lstlisting}
+The output is \texttt{22.0}. Python does not attach physical units to ordinary numbers, so we write units in comments and choose consistent units before calculating.
+
+In Python, \texttt{*} means multiplication, \texttt{/} means division, and \texttt{**} means exponentiation. Parentheses clarify the order of operations. For instance, \texttt{(30-V0)/rate} finds the fill time $7.2\units{min}$.
+\subsection{2. Many values at once with NumPy}
+The NumPy library lets us apply an expression element by element to an array of values. Start by importing NumPy (run this cell before using \texttt{np}).
+\begin{lstlisting}
+import numpy as np
+t = np.array([0, 2, 4, 6])  # minutes
+V = V0 + rate*t
+print(V)
+\end{lstlisting}
+The result is \texttt{[12. 17. 22. 27.]}. Match each result to its corresponding time. There is no need for a loop here. Make a denser array with \texttt{np.linspace(start, stop, number)}: for instance, \texttt{np.linspace(0, 7.2, 73)} gives 73 equally spaced times, including both endpoints.
+\newpage
+\subsection{3. Plotting a function}
+Matplotlib draws a graph using the same arrays. Run the earlier cells first, then run:
+\begin{lstlisting}
+import matplotlib.pyplot as plt
+t = np.linspace(0, 7.2, 73)
+V = V0 + rate*t
+plt.plot(t, V)
+plt.xlabel('Time (min)')
+plt.ylabel('Volume (L)')
+plt.grid(True)
+plt.show()
+\end{lstlisting}
+The graph should have the same intercept and slope as the hand-drawn graph from Lecture 1, and it should end at $30\units{L}$. Check the endpoints with \texttt{print(V[0], V[-1])}. Index \texttt{0} selects the first element; \texttt{-1} selects the last element.
+\subsection{4. A nonlinear example: exponential decay}
+Let a normalized charge decay as $q(t)=e^{-t/\tau}$ with $\tau=2\units{s}$. Its initial value is 1 and its half-life is $2\ln2\units{s}\approx1.39\units{s}$.
+\begin{lstlisting}
+tau = 2.0  # seconds
+t = np.linspace(0, 10, 101)
+q = np.exp(-t/tau)
+plt.plot(t, q)
+plt.xlabel('Time (s)')
+plt.ylabel('Normalized charge')
+plt.grid(True)
+plt.show()
+print(np.exp(-np.log(2)))
+\end{lstlisting}
+The graph should decrease toward zero; the printed result should be 0.5. Change \texttt{tau} to 4.0 and rerun the cell. Does the function decay faster or slower?
+\begin{focusbox}{A few common errors}
+\begin{itemize}
+\item \textbf{NameError}: a variable or import has not been defined. Run the earlier cells.
+\item \textbf{SyntaxError}: check parentheses, spelling, and the use of \texttt{**} for powers.
+\item \textbf{Unexpected result}: check units, parentheses, parameters, and whether you ran the cells in order. Restart the kernel and run all cells to check reproducibility.
+\end{itemize}
+\end{focusbox}
+\subsection{5. Practice and self-check}
+\begin{enumerate}
+\item Change the tank's initial volume to $8\units{L}$ and rate to $1.5\units{L/min}$. Plot the first eight minutes and verify the final volume is $20\units{L}$.
+\item Compute and plot $y(t)=\cos(2\pi f t)$ for $f=2\units{Hz}$ over two seconds using \texttt{np.cos}; how many complete cycles appear? (Four.)
+\item For the exponential model with $\tau=4\units{s}$, predict $q(4)$ by hand and check with Python. ($1/e\approx0.368$.)
+\end{enumerate}

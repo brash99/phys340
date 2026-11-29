@@ -1,0 +1,28 @@
+\usepackage[margin=0.9in,headheight=15pt,footskip=27pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,enumitem,fancyhdr,titlesec,tikz,microtype}
+\usepackage[most]{tcolorbox}
+\usepackage{listings}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{203B54}
+\definecolor{blue}{HTML}{EAF1F6}
+\definecolor{slate}{HTML}{52616D}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=navy,pdfauthor={Dr. Edward J. Brash}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{leftmargin=18pt,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=22pt,itemsep=3pt,topsep=3pt}
+\titleformat{\section}{\Large\bfseries\color{navy}}{}{0pt}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{navy}}{}{0pt}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{slate}PHYS 340 / ENGR 210}
+\fancyhead[R]{\small\color{slate}Spring 2027 \enspace|\enspace Mathematical Methods}
+\fancyfoot[L]{\footnotesize\color{slate}Christopher Newport University \enspace|\enspace Dr. Edward J. Brash}
+\fancyfoot[R]{\footnotesize\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtcolorbox{focusbox}[1]{colback=blue,colframe=navy,boxrule=.5pt,arc=2pt,title={#1},fonttitle=\bfseries}
+\newcommand{\lecture}[2]{\section{Lecture #1: #2}}
+\newcommand{\unitlabel}[1]{\textcolor{slate}{\small\textbf{#1}}\par}
+\newcommand{\units}[1]{\,\mathrm{#1}}
+\lstset{language=Python,basicstyle=\small\ttfamily,keywordstyle=\color{navy}\bfseries,commentstyle=\color{slate},backgroundcolor=\color{blue},frame=single,rulecolor=\color{navy},breaklines=true,showstringspaces=false,columns=fullflexible,aboveskip=6pt,belowskip=6pt}

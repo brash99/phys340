@@ -1,0 +1,59 @@
+\unitlabel{Unit 1 \enspace Mathematical and computational foundations}
+\lecture{1}{From a physical question to a mathematical model}
+A water tank initially contains $12\units{L}$. A pump adds water at a constant rate of $2.5\units{L/min}$. How much water is in the tank after four minutes? What about after ten minutes? We can solve either problem with the same mathematical model.
+
+\begin{focusbox}{Learning objectives}
+\begin{itemize}
+\item Identify variables, parameters, and assumptions in a mathematical model.
+\item Manipulate a simple equation to isolate an unknown.
+\item Check the dimensions, units, and physical plausibility of an answer.
+\end{itemize}
+\end{focusbox}
+\subsection{1. Variables, parameters, and equations}
+Let $t$ be elapsed time in minutes and $V(t)$ be volume in liters. The initial volume $V_0=12\units{L}$ and flow rate $r=2.5\units{L/min}$ are parameters: fixed values in this model. Time is the independent variable, and volume is the dependent variable. The assumptions are no leaks or outflow, a constant pump rate, and enough space in the tank.
+\[
+V(t)=V_0+rt=12\units{L}+(2.5\units{L/min})t.
+\]
+At $t=4\units{min}$, the added volume is $(2.5\units{L/min})(4\units{min})=10\units{L}$, giving $V(4)=22\units{L}$. Notice that the units of minutes cancel.
+
+\subsection{2. Rearranging an equation}
+Suppose the tank can hold $30\units{L}$. At what time does it become full? Start with the original expression; perform the same operation on both sides at each step:
+\begin{align*}
+30\units{L}&=12\units{L}+(2.5\units{L/min})t,\\
+18\units{L}&=(2.5\units{L/min})t,\\
+t&=\frac{18\units{L}}{2.5\units{L/min}}=7.2\units{min}.
+\end{align*}
+Although the expression gives $37\units{L}$ at ten minutes, that is no longer a valid prediction for this tank. Models have a \emph{domain of applicability}. Here we can use the expression between $0$ and $7.2\units{min}$.
+\begin{focusbox}{A mathematical result is not automatically a physical result}
+Ask what the symbols represent, whether the assumptions still apply, and whether the answer has the expected sign, magnitude, and units.
+\end{focusbox}
+\newpage
+\subsection{3. Functions and graphs}
+The graph of $V(t)=V_0+rt$ is a straight line. Its slope is $r=\Delta V/\Delta t$ and its vertical intercept is $V_0$. A positive slope indicates increasing volume. Changing the initial volume shifts the line; changing the rate changes its slope.
+\begin{center}
+\begin{tikzpicture}[x=.8cm,y=.12cm,>=stealth]
+\draw[->] (0,0)--(9.2,0) node[right] {$t$ (min)};
+\draw[->] (0,0)--(0,34) node[above] {$V$ (L)};
+\foreach \x in {2,4,6,8}{\draw (\x,0)--(\x,-.7) node[below] {\x};}
+\foreach \y in {12,22,30}{\draw (0,\y)--(-.12,\y) node[left] {\y};}
+\draw[thick,navy] (0,12)--(7.2,30);
+\draw[dashed,slate] (0,30)--(7.2,30)--(7.2,0);
+\draw[dashed,slate] (0,22)--(4,22)--(4,0);
+\fill[navy] (4,22) circle(2pt) node[above left] {$ (4,22)$};
+\fill[navy] (7.2,30) circle(2pt) node[above right] {full};
+\end{tikzpicture}
+\end{center}
+\subsection{4. A second application: an electrical resistor}
+Ohm's law is $V=IR$, where voltage $V$ is measured in volts (V), current $I$ in amperes (A), and resistance $R$ in ohms ($\Omega$). For a resistor with $R=220\units{\Omega}$, a voltage of $5.0\units{V}$ gives
+\[
+I=\frac{V}{R}=\frac{5.0\units{V}}{220\units{\Omega}}=0.0227\units{A}\approx 23\units{mA}.
+\]
+An ohm equals one volt per ampere. If $R$ stays fixed, $I(V)$ is a straight line with slope $1/R$. Compare this model with the tank: both are linear functions, but the variables have different physical meanings.
+\subsection{5. Check your understanding}
+\begin{enumerate}
+\item A cart travels at $3.0\units{m/s}$ from initial position $2.0\units{m}$. Write $x(t)$ and find $x$ after five seconds. What is the slope of the graph?
+\item A tank starts with $8\units{L}$ and fills at $1.5\units{L/min}$. When will it contain $20\units{L}$?
+\item Does $x=x_0+vt^2$ have consistent dimensions if $v$ is velocity? Explain.
+\item Sketch the current as a function of voltage for two resistors, $100\units{\Omega}$ and $200\units{\Omega}$. Which graph is steeper?
+\end{enumerate}
+\textbf{Self-check:} 1. $x=2+3t$ (SI units), $17\units{m}$; slope $3\units{m/s}$. 2. $8\units{min}$. 3. No; $vt^2$ has dimensions of length times time. 4. The $100\units{\Omega}$ resistor.
