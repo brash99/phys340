@@ -1,0 +1,54 @@
+\unitlabel{Unit 2 \enspace Vector algebra}
+\lecture{6}{Vectors in three dimensions and equilibrium}
+We live in three spatial dimensions. A cable supporting a structure, a ball moving through the air, or a force applied to a machine component may have a vertical component as well as two horizontal components. The mathematics is a direct extension of our two-dimensional work.
+\begin{focusbox}{Learning objectives}
+\begin{itemize}
+\item Represent and visualize vectors in a three-dimensional coordinate system.
+\item Extend magnitude, addition, and the dot product to three dimensions.
+\item Use vector addition to determine a balancing force.
+\end{itemize}
+\end{focusbox}
+\subsection{1. Components in 3D}
+Write $\mathbf v=(v_x,v_y,v_z)=v_x\hat{\mathbf i}+v_y\hat{\mathbf j}+v_z\hat{\mathbf k}$. The three coordinate unit vectors have length one and are mutually perpendicular. Their directions are fixed by the chosen coordinate system; we use a right-handed system.
+\[
+|\mathbf v|=\sqrt{v_x^2+v_y^2+v_z^2}.
+\]
+Example: a displacement $\mathbf d=(2,3,6)\units{m}$ has magnitude $\sqrt{4+9+36}=7\units{m}$. Its unit direction is $(2/7,3/7,6/7)$.
+\begin{center}
+\begin{tikzpicture}[x={(.85cm,-.25cm)},y={(-.30cm,-.40cm)},z={(0cm,.6cm)},>=stealth,scale=.75]
+\draw[->] (0,0,0)--(5,0,0) node[right] {$x$};
+\draw[->] (0,0,0)--(0,5,0) node[left] {$y$};
+\draw[->] (0,0,0)--(0,0,8) node[above] {$z$};
+\draw[dashed,slate] (2,0,0)--(2,3,0)--(0,3,0);
+\draw[dashed,slate] (2,3,0)--(2,3,6);
+\draw[very thick,->,navy] (0,0,0)--(2,3,6) node[above right] {$\mathbf d=(2,3,6)$};
+\node[below right] at (2,0,0) {$2$};\node[below left] at (0,3,0) {$3$};
+\node[right] at (2,3,3) {$6$};
+\end{tikzpicture}
+\end{center}
+A 3D diagram is projected onto a flat page. The apparent angle and length can depend on the viewing direction. The numerical components, magnitude, and dot product do not change when the camera rotates. The companion Jupyter notebook lets you change viewing angles.
+\newpage
+\subsection{2. Addition and dot products in three dimensions}
+For $\mathbf a=(2,0,1)$ and $\mathbf b=(-1,3,4)$,
+\[
+\mathbf a+\mathbf b=(1,3,5),\qquad \mathbf a\cdot\mathbf b=2(-1)+0(3)+1(4)=2.
+\]
+The magnitude of the sum is $\sqrt{1+9+25}=\sqrt{35}$. The dot product is positive, so the angle between the original vectors is acute. Both operations follow the same rules as in two dimensions.
+\subsection{3. Application: balancing forces}
+At a small joint, two forces act: $\mathbf F_1=(3,-2,4)\units{N}$ and $\mathbf F_2=(-1,5,-2)\units{N}$. The net force is their sum, $(2,3,2)\units{N}$. For the joint to be in translational equilibrium, the net force must be zero:
+\[
+\mathbf F_1+\mathbf F_2+\mathbf F_3=\mathbf 0,
+\qquad \mathbf F_3=-(\mathbf F_1+\mathbf F_2)=(-2,-3,-2)\units{N}.
+\]
+The required balancing force has magnitude $\sqrt{17}\units{N}\approx4.12\units{N}$. For a point-like joint this condition ensures zero acceleration; it does not necessarily mean the joint is at rest. Extended rigid bodies may also require torque balance; we will not need that condition for today's problems.
+\begin{focusbox}{Optional enrichment: a different product}
+The cross product $\mathbf a\times\mathbf b$ is a vector perpendicular to both inputs, with magnitude $|\mathbf a||\mathbf b|\sin\theta$ and direction given by the right-hand rule. For example, $\hat{\mathbf i}\times\hat{\mathbf j}=\hat{\mathbf k}$. The notebook includes a 3D illustration. Cross-product calculations are optional this week; our required objectives concern vector components, addition, and the dot product.
+\end{focusbox}
+\subsection{4. Practice}
+\begin{enumerate}
+\item Find the magnitude of $\mathbf u=(1,2,2)$ and its unit vector.
+\item Find $(1,2,-1)\cdot(3,-1,1)$. What does it tell you about the angle between these vectors?
+\item Two forces of $(2,3,1)\units{N}$ and $(-4,1,2)\units{N}$ act at a point. Find the net force and a third force that balances it.
+\item In the notebook, view the vectors from at least two different angles. Do the magnitude and dot product change?
+\end{enumerate}
+\textbf{Self-check:} 1. $3$, $(1/3,2/3,2/3)$. 2. $0$, perpendicular. 3. Net $(-2,4,3)\units{N}$; balancing $(2,-4,-3)\units{N}$. 4. No; only the perspective changes.

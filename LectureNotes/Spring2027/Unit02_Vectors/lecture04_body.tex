@@ -1,0 +1,63 @@
+\unitlabel{Unit 2 \enspace Vector algebra}
+\lecture{4}{Vectors, components, and addition}
+A delivery cart moves $3\units{m}$ east and then $4\units{m}$ north. Its distance traveled is $7\units{m}$, but its displacement is a different quantity: it has both a magnitude and a direction. Vectors let us describe these two features at once.
+\begin{focusbox}{Learning objectives}
+\begin{itemize}
+\item Distinguish scalars from vectors and represent a vector using components.
+\item Calculate vector magnitude and direction in two dimensions.
+\item Add, subtract, and scale vectors geometrically and component by component.
+\end{itemize}
+\end{focusbox}
+\subsection{1. What is a vector?}
+A scalar is described by a number and, when appropriate, a unit: mass, temperature, and elapsed time are examples. A vector includes magnitude and direction: displacement, velocity, and force are examples. Choose $+x$ east and $+y$ north. The cart's displacement can be written
+\[
+\mathbf{d}=(3,4)\units{m}=3\units{m}\,\hat{\mathbf{i}}+4\units{m}\,\hat{\mathbf{j}},
+\]
+where $\hat{\mathbf{i}}$ and $\hat{\mathbf{j}}$ are unit vectors pointing along the coordinate axes. The components are signed numbers. The magnitude (length) is nonnegative:
+\[
+|\mathbf{d}|=\sqrt{d_x^2+d_y^2}=\sqrt{3^2+4^2}\units{m}=5\units{m}.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=.75,>=stealth]
+\draw[->] (-.5,0)--(5,0) node[right] {$x$ (m)};
+\draw[->] (0,-.5)--(0,5) node[above] {$y$ (m)};
+\draw[dashed,slate] (3,0)--(3,4)--(0,4);
+\draw[->,thick,navy] (0,0)--(3,4) node[above right] {$\mathbf{d}$};
+\draw[->,slate] (0,0)--(3,0) node[midway,below] {$3$};
+\draw[->,slate] (3,0)--(3,4) node[midway,right] {$4$};
+\draw[navy] (.85,0) arc (0:53.13:.85) node[right] {$\theta$};
+\end{tikzpicture}
+\end{center}
+The vector makes an angle $\theta=\tan^{-1}(4/3)\approx53.1^\circ$ from the positive $x$ axis. In general, pay attention to the signs of both components to find the correct quadrant; Python's \texttt{np.arctan2(y,x)} does this for us. The zero vector has no defined direction.
+\newpage
+\subsection{2. From magnitude and direction to components}
+If a vector has magnitude $A$ and makes an angle $\theta$ counterclockwise from $+x$, then
+\[
+A_x=A\cos\theta,\qquad A_y=A\sin\theta.
+\]
+A force of $10\units{N}$ at $30^\circ$ above the horizontal has components $10\cos30^\circ\approx8.66\units{N}$ and $10\sin30^\circ=5.00\units{N}$. To check, calculate $\sqrt{8.66^2+5.00^2}\approx10$ N. A component can be negative, but a magnitude cannot.
+\subsection{3. Vector addition and subtraction}
+Let $\mathbf{a}=(3,1)\units{m}$ and $\mathbf{b}=(-1,2)\units{m}$. Components add independently:
+\[
+\mathbf{a}+\mathbf{b}=(3-1,\,1+2)\units{m}=(2,3)\units{m}.
+\]
+To draw the addition, place the tail of $\mathbf{b}$ at the tip of $\mathbf{a}$. Subtraction is addition of the reversed vector: $\mathbf{a}-\mathbf{b}=(4,-1)\units{m}$. Multiplying a vector by a scalar multiplies every component; $-2\mathbf{a}=(-6,-2)\units{m}$ points in the opposite direction and has twice the magnitude.
+\begin{center}
+\begin{tikzpicture}[scale=.72,>=stealth]
+\draw[->] (-.5,0)--(5,0) node[right] {$x$};\draw[->] (0,-.5)--(0,4) node[above] {$y$};
+\draw[->,very thick,navy] (0,0)--(3,1) node[midway,below] {$\mathbf a$};
+\draw[->,very thick,orange!85!black] (3,1)--(2,3) node[midway,right] {$\mathbf b$};
+\draw[->,very thick,teal!80!black] (0,0)--(2,3) node[midway,left] {$\mathbf a+\mathbf b$};
+\draw[dashed,slate] (2,3)--(2,0) node[below] {$2$};\draw[dashed,slate] (2,3)--(0,3) node[left] {$3$};
+\end{tikzpicture}
+\end{center}
+\begin{focusbox}{Add like quantities}
+Add vectors only when they represent compatible physical quantities expressed in the same coordinate basis and units. Components of a force can be added to components of another force, not to components of a velocity.
+\end{focusbox}
+\subsection{4. Practice}
+\begin{enumerate}
+\item Find the magnitude and quadrant of $\mathbf{v}=(-3,4)\units{m/s}$.
+\item Find the components of a $20\units{N}$ force at $150^\circ$ from $+x$.
+\item Let $\mathbf a=(2,-1)$ and $\mathbf b=(-3,4)$. Calculate $\mathbf a+\mathbf b$, $\mathbf a-\mathbf b$, and $2\mathbf b$.
+\end{enumerate}
+\textbf{Self-check:} 1. $5\units{m/s}$, quadrant II. 2. $(-17.3,10.0)\units{N}$. 3. $(-1,3)$, $(5,-5)$, $(-6,8)$.

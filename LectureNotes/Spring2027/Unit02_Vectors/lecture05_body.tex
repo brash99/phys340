@@ -1,0 +1,59 @@
+\unitlabel{Unit 2 \enspace Vector algebra}
+\lecture{5}{The dot product, projections, and work}
+Suppose you pull a cart with a rope at an angle. The component of the force along the motion contributes to the work done; a perpendicular component does not. The dot product is a mathematical way to measure this alignment.
+\begin{focusbox}{Learning objectives}
+\begin{itemize}
+\item Calculate a dot product in two or three dimensions and interpret its sign.
+\item Find the angle between two nonzero vectors and project one onto another.
+\item Apply the dot product to the work done by a constant force.
+\end{itemize}
+\end{focusbox}
+\subsection{1. Two equivalent definitions}
+For $\mathbf a=(a_x,a_y)$ and $\mathbf b=(b_x,b_y)$,
+\[
+\mathbf a\cdot\mathbf b=a_xb_x+a_yb_y=|\mathbf a||\mathbf b|\cos\theta,
+\]
+where $\theta$ is the angle between the vectors ($0\leq\theta\leq\pi$). Notice that a dot product is a \emph{scalar}, not a vector. In three dimensions, add the term $a_zb_z$.
+
+Example: take $\mathbf a=(3,4)$ and $\mathbf b=(2,0)$. Their dot product is $3(2)+4(0)=6$. With $|\mathbf a|=5$ and $|\mathbf b|=2$, we obtain
+\[
+\cos\theta=\frac{6}{5\cdot2}=0.6,\qquad \theta=\cos^{-1}(0.6)\approx53.1^\circ.
+\]
+For nonzero vectors, a positive dot product means the angle is less than $90^\circ$, zero means perpendicular, and a negative dot product means the angle is greater than $90^\circ$. Also, $\mathbf a\cdot\mathbf a=|\mathbf a|^2$.
+\subsection{2. Unit vectors and projection}
+A unit vector has magnitude one. For any nonzero vector $\mathbf b$, its unit direction is $\hat{\mathbf b}=\mathbf b/|\mathbf b|$. The signed scalar component of $\mathbf a$ along $\mathbf b$ is $\mathbf a\cdot\hat{\mathbf b}$. The vector projection is
+\[
+\operatorname{proj}_{\mathbf b}\mathbf a=(\mathbf a\cdot\hat{\mathbf b})\,\hat{\mathbf b}
+=\frac{\mathbf a\cdot\mathbf b}{\mathbf b\cdot\mathbf b}\,\mathbf b.
+\]
+For our example, $\hat{\mathbf b}=(1,0)$, so the scalar projection is $3$ and the vector projection is $(3,0)$. The remaining perpendicular component is $(0,4)$. We cannot normalize a zero vector.
+\newpage
+\subsection{3. Application: work by a constant force}
+A cart moves $5\units{m}$ horizontally while a constant $20\units{N}$ force acts at $60^\circ$ above the horizontal. Write $\mathbf d=(5,0)\units{m}$ and $\mathbf F=(10,10\sqrt{3})\units{N}$. The work done by the force is
+\[
+W=\mathbf F\cdot\mathbf d=(10)(5)+(10\sqrt3)(0)=50\units{J}.
+\]
+Equivalently, $W=Fd\cos60^\circ=20(5)(0.5)\units{J}$.
+\begin{center}
+\begin{tikzpicture}[scale=.8,>=stealth]
+\draw[->] (-.4,0)--(6.4,0) node[right] {$x$};
+\draw[->] (0,-.4)--(0,4.2) node[above] {$y$};
+\draw[->,very thick,teal!80!black] (0,0)--(5,0) node[below] {$\mathbf d$};
+\draw[->,very thick,navy] (0,0)--(2,3.464) node[above right] {$\mathbf F$};
+\draw[dashed,slate] (2,3.464)--(2,0);
+\draw[->,thick,orange!85!black] (0,.05)--(2,.05) node[midway,below=3pt] {$F_x$};
+\draw (.9,0) arc (0:60:.9) node[right] {$60^\circ$};
+\end{tikzpicture}
+\end{center}
+The diagram illustrates directions; force and displacement have different units and do not share a numerical length scale. If the force were perpendicular to motion, the work would be zero. If it opposed motion, the work would be negative (for example, friction).
+\begin{focusbox}{Check the units and the sign}
+Work has units N$\cdot$m = J. The dot product multiplies the units of its two inputs. It can be negative even when both magnitudes are positive.
+\end{focusbox}
+\subsection{4. Practice}
+\begin{enumerate}
+\item Find $(2,3)\cdot(4,-1)$ and decide if the angle is acute or obtuse.
+\item Are $(1,2)$ and $(-2,1)$ perpendicular? Show your calculation.
+\item Find the unit vector in the direction of $(3,4)$. Find the vector projection of $(4,0)$ onto that direction.
+\item A constant $12\units{N}$ force makes an angle of $120^\circ$ with a $3\units{m}$ displacement. Find the work and explain its sign.
+\end{enumerate}
+\textbf{Self-check:} 1. $5$, acute. 2. Yes, dot product $=0$. 3. $(3/5,4/5)$; projection $(36/25,48/25)$. 4. $-18\units{J}$; the force partly opposes the motion.
